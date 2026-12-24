@@ -19,7 +19,7 @@ def valid_draw(issue, date, red, blue):
     blue = str(blue).strip().zfill(2)
     if not re.fullmatch(r"\d{4,10}", issue):
         return None
-    if not re.fullmatch(r"\d{4}-\\d{2}-\\d{2}", date):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         return None
     try:
         time.strptime(date, "%Y-%m-%d")
