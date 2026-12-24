@@ -100,7 +100,7 @@ $('saveDraw').onclick=()=>{try{let period=$('period').value.trim();if(!/^\d{7}$/
 $('clearHistory').onclick=()=>{if(confirm('确定清空本机补录记录？')){save([]);renderHistory()}};
 $('refresh').onclick=async()=>{ $('refreshMsg').textContent='正在尝试连接官方开奖接口…';try{let url='https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=1&pageNo=1&isVerify=1';let r=await fetch(url);if(!r.ok)throw Error('接口响应异常');let j=await r.json();let item=j?.value?.list?.[0]||j?.value?.lastPoolDraw;if(!item)throw Error('未识别到开奖数据');let period=String(item.lotteryDrawNum||item.drawNum||'');let nums=String(item.lotteryDrawResult||item.drawResult||'').match(/\d+/g)||[];if(nums.length<7)throw Error('官方数据格式暂不兼容，请手动录入');let front=nums.slice(0,5).map(Number).sort((a,b)=>a-b),back=nums.slice(5,7).map(Number).sort((a,b)=>a-b);let h=load().filter(d=>d.period!==period);h.push({period,front,back,date:item.lotteryDrawTime||''});save(h);renderHistory();$('refreshMsg').textContent='更新成功：'+period+'期。'}catch(e){$('refreshMsg').textContent='自动获取失败（常见原因是手机浏览器跨域限制）。请核对官方开奖结果后手动补录；不会影响选号功能。';}};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));});
-renderStats();renderHistory();$('generate').click();
+renderStats();renderHistory();// 页面加载时不自动生成号码，用户点击“生成号码”后再生成。
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 </script>
 </body></html>
