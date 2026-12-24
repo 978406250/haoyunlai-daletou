@@ -1,5 +1,9 @@
 name: Update official SSQ results
 on:
+  push:
+    paths:
+      - "scripts/update_ssq.py"
+      - ".github/workflows/update-ssq.yml"
   schedule:
     - cron: "30 12 * * *"
   workflow_dispatch:
