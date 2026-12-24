@@ -3,104 +3,55 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#b91c1c">
+<meta name="theme-color" content="#991b1b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="好运来大乐透">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>好运来 · 大乐透选号</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="好运来选号">
+<title>好运来 · 彩票选号工具</title>
 <style>
-:root{--red:#c62828;--blue:#1769aa;--bg:#f5f6f8;--card:#fff;--ink:#20232a;--muted:#6b7280}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(22px + env(safe-area-inset-bottom))}
-header{padding:18px 4px 12px}h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:var(--muted);font-size:13px}
-nav{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}
-nav button{flex:1;border:0;border-radius:12px;padding:11px 4px;background:#e7e9ee;color:#444;font-weight:650}
-nav button.active{background:var(--red);color:#fff}
-section{display:none}section.active{display:block}.card{background:var(--card);border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 10px #1111}
-h2{font-size:17px;margin:0 0 13px}.muted{color:var(--muted);font-size:12px;line-height:1.55}
-label{display:block;font-size:13px;color:#555;margin:12px 0 6px}select,input{width:100%;padding:12px;border:1px solid #d7dbe2;border-radius:11px;background:#fff;font-size:16px}
-button.primary{border:0;background:var(--red);color:#fff;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;width:100%;margin-top:12px}
-button.secondary{border:1px solid #d5d9e0;background:#fff;color:#333;border-radius:10px;padding:10px 12px;font-size:14px}
-.ballrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}.ball{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;box-shadow:inset 0 -2px 2px #0002}.red{background:linear-gradient(#f66,#b51220)}.blue{background:linear-gradient(#56aaff,#07539b)}
-.result{padding:12px 0;border-bottom:1px solid #eee}.result:last-child{border:0}.resulthead{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.freq{background:#f7f8fa;border-radius:10px;padding:8px 3px;text-align:center;font-size:12px}.freq strong{display:block;font-size:15px;margin:4px}
-.row{display:flex;gap:8px}.row>*{flex:1}.notice{background:#fff8e8;color:#795400;padding:11px;border-radius:10px;font-size:12px;line-height:1.5}
-textarea{width:100%;min-height:72px;border:1px solid #d7dbe2;border-radius:10px;padding:10px;font:14px -apple-system}
-footer{text-align:center;color:#8a8f98;font-size:11px;padding:18px 8px}
-@media(min-width:700px){body{max-width:720px;margin:auto}}
+:root{--red:#b91c1c;--blue:#2563eb;--bg:#f4f5f7;--ink:#20232a;--muted:#6b7280}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{padding:22px 18px 16px;background:linear-gradient(135deg,#7f1d1d,#dc2626);color:#fff}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:#ffffff24;display:grid;place-items:center;font-size:26px}
+h1{font-size:23px;margin:0 0 4px}header p{margin:0;font-size:12px;color:#fee2e2}
+main{max-width:760px;margin:auto;padding:14px}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:9px;background:#e7e9ee;padding:5px;border-radius:14px;position:sticky;top:0;z-index:5}
+.switch button{border:0;border-radius:11px;padding:12px 8px;font-size:15px;font-weight:750;background:transparent;color:#555}
+.switch button.active[data-tool="daletou"]{background:#c62828;color:#fff;box-shadow:0 2px 8px #7f1d1d22}
+.switch button.active[data-tool="ssq"]{background:#2563eb;color:#fff;box-shadow:0 2px 8px #1d4ed822}
+.intro{font-size:12px;color:var(--muted);margin:12px 3px}
+.frame-wrap{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 12px #10182810;min-height:70vh}
+iframe{display:block;width:100%;height:calc(100dvh - 170px);min-height:680px;border:0;background:#f5f6f8}
+footer{text-align:center;color:#9ca3af;font-size:11px;padding:15px 8px 20px}
+@media(min-width:760px){main{padding:20px}.frame-wrap{max-width:760px;margin:auto}iframe{height:calc(100vh - 185px)}}
 </style>
 </head>
 <body>
-<header><h1>🍀 好运来 · 大乐透</h1><p>历史数据辅助选号｜本地保存｜仅供娱乐参考</p></header>
-<nav>
-<button class="active" data-tab="pick">智能选号</button><button data-tab="stats">冷热统计</button><button data-tab="history">开奖数据</button>
+<header><div class="brand"><div class="logo">🍀</div><div><h1>好运来 · 选号助手</h1><p>大乐透 · 双色球，一处切换使用</p></div></div></header>
+<main>
+<nav class="switch" aria-label="选择彩票工具">
+<button type="button" class="active" data-tool="daletou" aria-pressed="true">大乐透</button>
+<button type="button" data-tool="ssq" aria-pressed="false">双色球</button>
 </nav>
-<section id="pick" class="active">
-<div class="card">
-<h2>生成号码</h2>
-<div class="row">
-<div><label for="count">生成组数</label><select id="count"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option><option>100</option></select></div>
-<div><label for="mode">选号方式</label><select id="mode"><option value="balanced">冷热均衡</option><option value="hot">偏热号码</option><option value="cold">偏冷号码</option><option value="random">完全随机</option></select></div>
-</div>
-<button class="primary" id="generate">生成号码</button>
-<div id="results"></div>
-<button class="secondary" id="copy" style="width:100%;margin-top:8px">复制全部号码</button>
-</div>
-<div class="card"><h2>最新开奖</h2><div id="latest" class="muted">尚未获取最新开奖，可在“开奖数据”页刷新或手动录入。</div></div>
-<div class="notice">彩票开奖结果具有随机性，历史冷热不代表未来概率。请理性购彩，不要追号或超出预算。</div>
-</section>
-<section id="stats">
-<div class="card"><h2>前区号码频次（历史基线）</h2><div id="frontStats" class="grid"></div></div>
-<div class="card"><h2>后区号码频次（历史基线）</h2><div id="backStats" class="grid" style="grid-template-columns:repeat(4,1fr)"></div></div>
-<p class="muted">频次来自你此前提供的 2,962 期历史数据统计基线。新补录记录仅保存在本机，并会参与后续冷热权重；这份基线不代表官方实时完整数据库。</p>
-</section>
-<section id="history">
-<div class="card"><h2>更新最新开奖</h2><button class="primary" id="refresh">尝试从官方接口获取最新一期</button><p id="refreshMsg" class="muted">如果手机浏览器因跨域限制无法获取，请使用下方手动补录。</p></div>
-<div class="card"><h2>手动补录一期</h2>
-<label>期号（例如 2026145）</label><input id="period" inputmode="numeric" placeholder="请输入期号">
-<label>前区 5 个号码（空格或逗号分隔）</label><input id="frontInput" placeholder="例如：03 08 15 22 31">
-<label>后区 2 个号码</label><input id="backInput" placeholder="例如：04 11">
-<button class="primary" id="saveDraw">保存开奖数据</button>
-</div>
-<div class="card"><h2>本机开奖记录</h2><div id="historyList" class="muted">暂无本机补录记录。</div><button class="secondary" id="clearHistory" style="width:100%;margin-top:10px">清空本机补录记录</button></div>
-</section>
-<footer>数据保存在当前设备浏览器中；清除浏览器网站数据可能导致记录丢失。</footer>
+<p class="intro" id="hint">当前使用大乐透选号工具。点击上方标签即可切换。</p>
+<div class="frame-wrap"><iframe id="tool" src="./daletou.html" title="大乐透选号工具" allow="clipboard-read; clipboard-write"></iframe></div>
+</main>
+<footer>好运来选号助手 · 仅供娱乐参考，彩票开奖结果随机</footer>
 <script>
-const frontFreq=[438,427,437,388,434,420,435,396,400,414,431,401,395,402,384,359,395,406,431,416,398,460,408,379,422,415,411,406,507,468,429,473,490,449,486];
-const backFreq=[471,495,475,480,514,479,527,465,496,526,488,508];
-const $=id=>document.getElementById(id);
-const load=()=>{try{return JSON.parse(localStorage.getItem('dlthistory')||'[]')}catch(e){return []}};
-const save=data=>localStorage.setItem('dlthistory',JSON.stringify(data));
-const pad=n=>String(n).padStart(2,'0');
-function weightedPick(pool,weights,n){
- let arr=pool.slice(),out=[];
- while(out.length<n&&arr.length){let ws=arr.map(x=>Math.max(1,weights[x-1]||1));let sum=ws.reduce((a,b)=>a+b,0),r=Math.random()*sum,idx=0;for(;idx<ws.length-1&&r>=ws[idx];idx++)r-=ws[idx];out.push(arr.splice(idx,1)[0]);}
- return out.sort((a,b)=>a-b);
-}
-function draw(mode){
- let fw=frontFreq.slice(),bw=backFreq.slice();
- // Local records gently update weighting without pretending to be predictive.
- for(const d of load()){for(const n of d.front)fw[n-1]=(fw[n-1]||0)+1;for(const n of d.back)bw[n-1]=(bw[n-1]||0)+1;}
- let fweights=fw,bweights=bw;
- if(mode==='cold'){fweights=fw.map(x=>1/(x||1)*100000);bweights=bw.map(x=>1/(x||1)*100000)}
- if(mode==='random'){fweights=fw.map(()=>1);bweights=bw.map(()=>1)}
- if(mode==='balanced'){const avg=fw.reduce((a,b)=>a+b,0)/35;fweights=fw.map(x=>1/(1+Math.abs(x-avg)/avg*1.5));const ba=bw.reduce((a,b)=>a+b,0)/12;bweights=bw.map(x=>1/(1+Math.abs(x-ba)/ba*1.5))}
- return {front:weightedPick(Array.from({length:35},(_,i)=>i+1),fweights,5),back:weightedPick(Array.from({length:12},(_,i)=>i+1),bweights,2)};
-}
-function balls(nums,cls){return nums.map(n=>`<span class="ball ${cls}">${pad(n)}</span>`).join('')}
-let generated=[];
-function renderResults(){ $('results').innerHTML=generated.map((d,i)=>`<div class="result"><div class="resulthead"><span>第 ${i+1} 组</span><span>前区 + 后区</span></div><div class="ballrow">${balls(d.front,'red')}<span style="width:5px"></span>${balls(d.back,'blue')}</div></div>`).join('');}
-$('generate').onclick=()=>{generated=Array.from({length:+$('count').value},() =>draw($('mode').value));renderResults()};
-$('copy').onclick=async()=>{if(!generated.length)return alert('请先生成号码');let s=generated.map((d,i)=>`${i+1}. ${d.front.map(pad).join(' ')} + ${d.back.map(pad).join(' ')}`).join('\n');try{await navigator.clipboard.writeText(s);alert('已复制')}catch(e){prompt('请复制号码：',s)}};
-function renderStats(){ $('frontStats').innerHTML=frontFreq.map((v,i)=>`<div class="freq"><span>${pad(i+1)}</span><strong>${v}</strong><span>${v>=460?'偏热':v<=390?'偏冷':'中间'}</span></div>`).join('');$('backStats').innerHTML=backFreq.map((v,i)=>`<div class="freq"><span>${pad(i+1)}</span><strong>${v}</strong><span>${v>=510?'偏热':v<=475?'偏冷':'中间'}</span></div>`).join('');}
-function renderHistory(){let h=load().sort((a,b)=>String(b.period).localeCompare(String(a.period)));$('historyList').innerHTML=h.length?h.map(d=>`<div class="result"><div class="resulthead"><b>${d.period}期</b><span>${d.date||'本机记录'}</span></div><div class="ballrow">${balls(d.front,'red')} ${balls(d.back,'blue')}</div></div>`).join(''):'暂无本机补录记录。';let l=h[0];if(l)$('latest').innerHTML=`<b>${l.period}期</b><div class="ballrow">${balls(l.front,'red')} ${balls(l.back,'blue')}</div>`;}
-function parseNums(s,max,n){let a=s.split(/[ ,，、]+/).filter(Boolean).map(Number);if(a.length!==n||a.some(x=>!Number.isInteger(x)||x<1||x>max)||new Set(a).size!==n)throw Error(`请填写 ${n} 个不重复的 1-${max} 号码`);return a.sort((x,y)=>x-y)}
-$('saveDraw').onclick=()=>{try{let period=$('period').value.trim();if(!/^\d{7}$/.test(period))throw Error('期号应为 7 位数字');let front=parseNums($('frontInput').value,35,5),back=parseNums($('backInput').value,12,2);let h=load().filter(d=>d.period!==period);h.push({period,front,back,date:new Date().toLocaleDateString()});save(h);renderHistory();$('refreshMsg').textContent='已保存到本机。';alert('保存成功')}catch(e){alert(e.message)}};
-$('clearHistory').onclick=()=>{if(confirm('确定清空本机补录记录？')){save([]);renderHistory()}};
-$('refresh').onclick=async()=>{ $('refreshMsg').textContent='正在尝试连接官方开奖接口…';try{let url='https://webapi.sporttery.cn/gateway/lottery/getHistoryPageListV1.qry?gameNo=85&provinceId=0&pageSize=1&pageNo=1&isVerify=1';let r=await fetch(url);if(!r.ok)throw Error('接口响应异常');let j=await r.json();let item=j?.value?.list?.[0]||j?.value?.lastPoolDraw;if(!item)throw Error('未识别到开奖数据');let period=String(item.lotteryDrawNum||item.drawNum||'');let nums=String(item.lotteryDrawResult||item.drawResult||'').match(/\d+/g)||[];if(nums.length<7)throw Error('官方数据格式暂不兼容，请手动录入');let front=nums.slice(0,5).map(Number).sort((a,b)=>a-b),back=nums.slice(5,7).map(Number).sort((a,b)=>a-b);let h=load().filter(d=>d.period!==period);h.push({period,front,back,date:item.lotteryDrawTime||''});save(h);renderHistory();$('refreshMsg').textContent='更新成功：'+period+'期。'}catch(e){$('refreshMsg').textContent='自动获取失败（常见原因是手机浏览器跨域限制）。请核对官方开奖结果后手动补录；不会影响选号功能。';}};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));});
-renderStats();renderHistory();$('generate').click();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+(function(){
+ const frame=document.getElementById('tool'),hint=document.getElementById('hint');
+ const buttons=[...document.querySelectorAll('[data-tool]')];
+ const pages={daletou:{src:'./daletou.html',title:'大乐透选号工具',hint:'当前使用大乐透选号工具。点击上方标签即可切换。'},ssq:{src:'./ssq.html',title:'双色球选号工具',hint:'当前使用双色球选号工具。点击上方标签即可切换。'}};
+ function choose(key,updateHash){
+  const item=pages[key]||pages.daletou;
+  if(frame.getAttribute('src')!==item.src)frame.src=item.src;
+  frame.title=item.title;hint.textContent=item.hint;
+  buttons.forEach(b=>{const active=b.dataset.tool===key;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  if(updateHash)history.replaceState(null,'','#'+key);
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.tool,true)));
+ const initial=location.hash==='#ssq'?'ssq':'daletou';choose(initial,false);
+})();
 </script>
-</body></html>
+</body>
+</html>
