@@ -12,8 +12,8 @@
 <title>好运来 · 大乐透选号</title>
 <style>
 :root{--red:#c62828;--blue:#1769aa;--bg:#f5f6f8;--card:#fff;--ink:#20232a;--muted:#6b7280}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(22px + env(safe-area-inset-bottom))}
-header.hero{padding:22px;margin:0 0 13px;background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border-radius:18px;box-shadow:none}header.hero h1{font-size:23px;margin:0 0 8px;color:#fff}header.hero p{margin:0;color:#fff;font-size:13px}.hero-pill{display:inline-block;background:#ffffff25;color:#fff;padding:5px 9px;border-radius:20px;font-size:11px;margin:12px 5px 0 0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.wrap{max-width:720px;margin:auto;padding:14px}
+header.hero{background:linear-gradient(135deg,#991b1b,#dc2626);color:#fff;border-radius:18px;padding:22px;margin-bottom:13px;box-shadow:none}header.hero h1{font-size:23px;margin:0 0 8px;color:#fff}header.hero p{font-size:13px;margin:0;color:#fff}.hero-pill{display:inline-block;background:#ffffff25;padding:5px 9px;border-radius:20px;font-size:11px;color:#fff;margin:12px 5px 0 0}
 nav{display:flex;gap:8px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:3}
 nav button{flex:1;border:0;border-radius:12px;padding:11px 4px;background:#e7e9ee;color:#444;font-weight:650}
 nav button.active{background:var(--red);color:#fff}
@@ -31,7 +31,7 @@ footer{text-align:center;color:#8a8f98;font-size:11px;padding:18px 8px}
 @media(min-width:700px){body{max-width:720px;margin:auto}}
 </style>
 </head>
-<body>
+<body><main class="wrap">
 <header class="hero"><h1>🍀 好运来 · 大乐透选号助手</h1><p>历史冷热分析 · 随机组合 · 手机随时使用</p><span class="hero-pill">历史统计 2,962 期</span><span class="hero-pill" id="heroLatest">最新开奖 · 待更新</span></header>
 <nav>
 <button class="active" data-tab="pick">智能选号</button><button data-tab="stats">冷热统计</button><button data-tab="history">开奖数据</button>
@@ -65,7 +65,7 @@ footer{text-align:center;color:#8a8f98;font-size:11px;padding:18px 8px}
 </div>
 <div class="card"><h2>本机开奖记录</h2><div id="historyList" class="muted">暂无本机补录记录。</div><button class="secondary" id="clearHistory" style="width:100%;margin-top:10px">清空本机补录记录</button></div>
 </section>
-<footer>数据保存在当前设备浏览器中；清除浏览器网站数据可能导致记录丢失。</footer>
+<footer>数据保存在当前设备浏览器中；清除浏览器网站数据可能导致记录丢失。</footer></main>
 <script>
 const frontFreq=[438,427,437,388,434,420,435,396,400,414,431,401,395,402,384,359,395,406,431,416,398,460,408,379,422,415,411,406,507,468,429,473,490,449,486];
 const backFreq=[471,495,475,480,514,479,527,465,496,526,488,508];
